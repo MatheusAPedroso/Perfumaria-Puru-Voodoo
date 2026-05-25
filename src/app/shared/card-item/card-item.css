@@ -1,0 +1,16 @@
+.example-card {
+  max-width: 400px;
+}
+
+.example-card button {
+  Width: 100%;
+  margin: 0 16px 48px;
+}
+
+.example-card img {
+  max-width: 300%;
+  max-height: 200px;
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+}

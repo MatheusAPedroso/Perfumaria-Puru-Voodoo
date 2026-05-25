@@ -1,0 +1,36 @@
+<div class="content-container">
+    <div class="header-controls">
+        <h1>Lista de Perfumes</h1>
+        <button class="btn-logout" (click)="logout()">Sair</button>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Marca</th>
+                <th>Preço</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @for (perfume of listaPerfumes; track perfume.id){
+                <tr>
+                    <td>{{perfume.id}}</td>
+                    <td>{{perfume.nome}}</td>
+                    <td>{{perfume.marca}}</td>
+                    <td>{{perfume.preco}}</td>
+                    <td>
+                        <button class="btn-editar" [routerLink]="['alterar', perfume.id]">Editar</button>
+                        <button class="btn-excluir" (click)="excluir(perfume.id!)">Excluir</button>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+    <button class="btn-incluir" routerLink="/perfumes/incluir">+ Incluir Perfume</button>
+</div>

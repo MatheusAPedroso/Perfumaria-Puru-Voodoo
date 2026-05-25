@@ -1,0 +1,36 @@
+<div class="content-container">
+
+    <h1>{{ titulo }}</h1>
+
+    <form>
+
+    <label for="input-id">ID</label><br>
+    <input class="input-id" id="input-id" name="input-id" placeholder="Digite o id" type="text" [(ngModel)]="perfume.id"/>
+
+    <label for="input-nome">Nome</label><br>
+    <input class="input-simples" id="input-nome" name="input-nome" placeholder="Digite o nome" type="text" [(ngModel)]="perfume.nome"/>
+
+    <label for="input-marca">Marca</label><br>
+    <input class="input-simples" id="input-marca" name="input-marca" placeholder="Digite a marca" type="text" [(ngModel)]="perfume.marca"/>
+
+    <label for="input-preco">Preço</label><br>
+    <input class="input-simples" id="input-preco" name="input-preco" placeholder="Digite o preço" type="text" [(ngModel)]="perfume.preco"/>
+
+    <label for="input-descricao">Descrição</label><br>
+    <textarea class="input-textarea" id="input-descricao" name="input-descricao" placeholder="Digite a descrição" rows="4" [(ngModel)]="perfume.descricao"></textarea>
+
+    <label for="input-imagem">Imagem (URL/caminho)</label><br>
+    <input class="input-simples" id="input-imagem" name="input-imagem" placeholder="Ex: perfumes/212vip.png ou https://..." type="text" [(ngModel)]="perfume.imagem"/>
+    
+    <div *ngIf="perfume.imagem" class="preview-imagem">
+        <p>Prévia da imagem:</p>
+        <img [src]="perfume.imagem" [alt]="perfume.nome" />
+    </div>
+
+    <button type="button" class="input-submeter" (click)="submeter()">
+        Cadastrar
+    </button>
+
+</form>
+
+</div>

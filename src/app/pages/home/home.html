@@ -1,0 +1,22 @@
+<div class="content-container">
+
+<div class="header-container">
+  <h1>{{titulo}}</h1>
+</div>
+
+<div class="card-wrapper">
+  @if(erro) {
+    <p style="color: red; text-align: center;">{{ erro }}</p>
+  }
+  @if(carregando) {
+    <p style="text-align: center;">Carregando produtos...</p>
+  } @else if(perfumes.length > 0) {
+    @for(p of perfumes; track p.id) {
+      <app-card-item [imageUrl]="'/assets/images/' + (p.imagem || p.nome + '.png')" [perfume]="p"></app-card-item>
+    }
+  } @else if(!erro) {
+    <p style="text-align: center;">Nenhum produto disponível.</p>
+  }
+</div>
+
+</div>

@@ -1,0 +1,17 @@
+<div class="content-container">
+  <h1>Login</h1>
+
+  <form>
+    <label for="input-login">Login</label><br>
+    <input class="input-simples" id="input-login" name="input-login" placeholder="Digite seu login" type="text" [(ngModel)]="login" />
+
+    <label for="input-senha">Senha</label><br>
+    <input class="input-simples" id="input-senha" name="input-senha" placeholder="Digite sua senha" type="password" [(ngModel)]="senha" />
+
+    <button type="button" class="input-submeter" (click)="onLoginAdmin()">
+      Login
+    </button>
+
+    <p class="link-back"><a routerLink="/">Voltar para Home</a></p>
+  </form>
+</div>

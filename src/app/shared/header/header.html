@@ -1,0 +1,46 @@
+<mat-toolbar color="primary">
+  <!-- Home -->
+  <button mat-button class="logo-button" routerLink="/">
+    <mat-icon fontIcon="home"></mat-icon>
+    <span>Home</span>
+  </button>
+
+  <!-- Espaçador -->
+  <span class="spacer"></span>
+
+  <!-- Botões -->
+  <ng-container *ngIf="!authService.isUserAuthenticated() && !authService.isAdminAuthenticated(); else authButtons">
+    <button mat-raised-button routerLink="/perfumes/login">Login</button>
+    <button mat-button (click)="irParaCadastro()">Criar Conta</button>
+    <button mat-stroked-button routerLink="/admin-login">Admin</button>
+  </ng-container>
+
+  <ng-template #authButtons>
+    <ng-container *ngIf="authService.isUserAuthenticated(); else adminButtons">
+      <span class="user-label">Olá, {{ (authService.currentUser$ | async)?.nome }}</span>
+      <button mat-button class="btn-carrinho" (click)="irParaCarrinho()">Carrinho</button>
+      <button mat-button (click)="logout()">Sair</button>
+    </ng-container>
+    <ng-template #adminButtons>
+      <button mat-raised-button routerLink="/perfumes/incluir">Cadastro de Produto</button>
+      <button mat-button (click)="logout()">Sair Admin</button>
+    </ng-template>
+  </ng-template>
+
+  <!-- Menu que abre opções -->
+<button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+  <mat-icon>more_vert</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>help_outline</mat-icon>
+    <span routerLink="/sobre">Ajuda</span>
+  </button>
+  <button mat-menu-item disabled>
+    <mat-icon>info_outline</mat-icon>
+    <span routerLink="/sobre">Sobre</span>
+  </button>
+</mat-menu>
+
+</mat-toolbar>

@@ -1,0 +1,100 @@
+<div class="cart-container">
+
+  <h1>Meu Carrinho</h1>
+
+  @if(itens.length === 0) {
+
+    <div class="empty-cart">
+
+      <h2>Seu carrinho está vazio</h2>
+
+      <p>Adicione produtos para continuar.</p>
+
+      <button
+        mat-raised-button
+        color="primary"
+        routerLink="/"
+      >
+        Voltar para Home
+      </button>
+
+    </div>
+
+  } @else {
+
+    <div class="cart-items">
+
+      @for(item of itens; track item.id) {
+
+        <div class="cart-item">
+
+          <div class="info">
+
+            <h2>{{ item.nome }}</h2>
+
+            <div class="quantity">
+
+              <button (click)="diminuir(item.id)">
+                -
+              </button>
+
+              <span>{{ item.quantidade }}</span>
+
+              <button (click)="aumentar(item.id)">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="right">
+
+            <button
+              class="remove-btn"
+              (click)="remover(item.id)"
+            >
+              Remover
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="cart-footer">
+
+      <h2>
+        Total:
+        <span>
+          R$ {{ total.toFixed(2) }}
+        </span>
+      </h2>
+
+      <div class="actions">
+
+        <button
+          mat-raised-button
+          color="warn"
+          (click)="limparCarrinho()"
+        >
+          Limpar Carrinho
+        </button>
+
+        <button
+          mat-raised-button
+          color="primary"
+        >
+          Finalizar Compra
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

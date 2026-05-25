@@ -1,0 +1,23 @@
+<div class="content-container">
+  <h1>Criar Conta de Usuário</h1>
+
+  <form>
+    <label for="input-name">Nome</label><br>
+    <input class="input-simples" id="input-name" name="input-name" placeholder="Digite seu nome completo" type="text" [(ngModel)]="usuario.nome" />
+
+    <label for="input-email">Email</label><br>
+    <input class="input-simples" id="input-email" name="input-email" placeholder="Digite seu email" type="email" [(ngModel)]="usuario.email" />
+
+    <label for="input-senha">Senha</label><br>
+    <input class="input-simples" id="input-senha" name="input-senha" placeholder="Digite uma senha" type="password" [(ngModel)]="usuario.senha" />
+
+    <label for="input-confirma-senha">Confirmar Senha</label><br>
+    <input class="input-simples" id="input-confirma-senha" name="input-confirma-senha" placeholder="Confirme sua senha" type="password" [(ngModel)]="usuarioConfirmaSenha" />
+
+    <button type="button" class="input-submeter" (click)="cadastrar()">
+      Cadastrar
+    </button>
+
+    <p class="link-login">Já tem conta? <a routerLink="/perfumes/login">Faça login aqui</a></p>
+  </form>
+</div>

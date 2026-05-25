@@ -1,0 +1,22 @@
+.mat-toolbar {
+  margin-bottom: 10px;
+}
+
+.spacer {
+  /* ocupa o espaço restante na toolbar disponível */
+  flex: 1 1 auto;
+}
+
+.logo-button {
+  background-color:  oklch(53.18% 0.274 296.97);
+  border-radius: 15px;
+  padding: 0 12px;
+}
+
+.logo-button:hover {
+  background-color: rgba(199, 14, 183, 0.3);
+}
+
+.logo-button mat-icon {
+  margin-right: 4px;
+}
